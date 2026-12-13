@@ -113,7 +113,7 @@ $env:TEST_DB_URL="jdbc:postgresql://127.0.0.1:5432/tutorslot_test"
 .\mvnw.cmd verify
 ```
 
-Use `TEST_DB_USER` and `TEST_DB_PASSWORD` for non-default test credentials. The Docker test database uses port 5433. Use `bash mvnw verify` from `backend` on macOS/Linux. In STS, select `BookingWorkflowTest → Run As → JUnit Test` with the same database settings. The [GitHub Actions workflow](.github/workflows/verify.yml) runs the API tests and React build on each push or pull request.
+Use `TEST_DB_USER` and `TEST_DB_PASSWORD` for non-default test credentials. The Docker test database uses port 5433. Use `bash ./mvnw verify` from `backend` on macOS/Linux. In STS, select `BookingWorkflowTest → Run As → JUnit Test` with the same database settings. The [GitHub Actions workflow](.github/workflows/verify.yml) runs the API tests and React build on each push or pull request.
 
 | Test | What it verifies |
 | --- | --- |
