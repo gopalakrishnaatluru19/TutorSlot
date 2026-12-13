@@ -1,0 +1,1 @@
+PASS: publish class, registration, mobile booking and cancellation, attendance, assignment sharing, learner completion, roster completion and sign-out.

@@ -1,0 +1,19 @@
+{
+  "Ravi Shah": {
+    "httpStatus": 201,
+    "path": "/classes/1/bookings",
+    "response": {
+      "id": 7,
+      "attendance": "UNMARKED",
+      "completedAt": null
+    }
+  },
+  "Asha Nair": {
+    "httpStatus": 409,
+    "path": "/classes/1/bookings",
+    "response": {
+      "code": "CLASS_FULL",
+      "message": "Class full"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_DB: tutorslot, POSTGRES_USER: tutorslot, POSTGRES_PASSWORD: tutorslot_local }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["studio-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tutorslot -d tutorslot"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  pgadmin:
+    image: dpage/pgadmin4:9.10
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment: { PGADMIN_DEFAULT_EMAIL: admin@tutorslot.test, PGADMIN_DEFAULT_PASSWORD: TutorSlotLocal123! }
+    volumes: ["admin-data:/var/lib/pgadmin","./proof/servers.json:/pgadmin4/servers.json:ro"]
+    ports: ["127.0.0.1:5050:80"]
+  test-db:
+    image: postgres:17-alpine
+    profiles: ["test"]
+    environment: { POSTGRES_DB: tutorslot_test, POSTGRES_USER: tutorslot, POSTGRES_PASSWORD: tutorslot_local }
+    ports: ["127.0.0.1:5433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tutorslot -d tutorslot_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  studio-data:
+  admin-data:
